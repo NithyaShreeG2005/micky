@@ -1,27 +1,28 @@
-const imageAssets = import.meta.glob('./image/**/*.jpeg', { eager: true, query: '?url', import: 'default' });
+const photoAssets = import.meta.glob('./image/KAUSHI PHOTOS/*.jpeg', { eager: true, query: '?url', import: 'default' });
+const videoAssets = import.meta.glob('./image/KAUSHI PHOTOS/*.mp4', { eager: true, query: '?url', import: 'default' });
 const krishnaAssets = import.meta.glob('./image/krishna/*.jpeg', { eager: true, query: '?url', import: 'default' });
 
-const kaushiPhoto = (file, caption, rotate) => ({
-  file,
-  caption,
-  rotate,
-  src: imageAssets['./image/KAUSHI PHOTOS/' + file],
-});
-
-const photos = [
-  kaushiPhoto('WhatsApp Image 2026-12-07 at 20.39.10.jpeg', 'My favorite smile', '-2deg'),
-  kaushiPhoto('WhatsApp Image 2026-12-07 at 20.39.11 (1).jpeg', 'A little moment of magic', '2deg'),
-  kaushiPhoto('WhatsApp Image 2026-12-07 at 20.39.15.jpeg', 'The girl who makes life brighter', '-3deg'),
-  kaushiPhoto('WhatsApp Image 2026-12-07 at 20.39.20 (1).jpeg', 'Pure happiness, captured', '3deg'),
-  kaushiPhoto('WhatsApp Image 2026-12-07 at 20.39.21.jpeg', 'My forever favorite', '-2deg'),
-  kaushiPhoto('WhatsApp Image 2026-12-07 at 20.39.28 (2).jpeg', 'A memory I keep close', '2deg'),
-  kaushiPhoto('WhatsApp Image 2026-12-07 at 20.39.34 (2).jpeg', 'The sweetest soul', '-3deg'),
-  kaushiPhoto('WhatsApp Image 2026-12-07 at 20.39.40 (1).jpeg', 'Our kind of beautiful', '2deg'),
-  kaushiPhoto('WhatsApp Image 2026-12-07 at 20.39.41 (1).jpeg', 'Always worth celebrating', '-2deg'),
-  kaushiPhoto('WhatsApp Image 2026-12-07 at 20.43.15.jpeg', 'My Battery Kaushika', '3deg'),
-  kaushiPhoto('WhatsApp Image 2026-12-07 at 20.43.19 (2).jpeg', 'The purest person', '-1deg'),
-  kaushiPhoto('WhatsApp Image 2026-12-07 at 20.43.21.jpeg', 'More memories to come', '2deg'),
+const captions = [
+  'My favorite smile', 'A little moment of magic', 'The girl who makes life brighter',
+  'Pure happiness, captured', 'My forever favorite', 'A memory I keep close',
+  'The sweetest soul', 'Our kind of beautiful', 'Always worth celebrating',
+  'My Battery Kaushika', 'The purest person', 'More memories to come',
 ];
+
+const photos = Object.entries(photoAssets).sort(([a], [b]) => a.localeCompare(b)).map(([path, src], index) => ({
+  kind: 'photo',
+  file: path.split('/').pop(),
+  src,
+  caption: captions[index % captions.length],
+  rotate: `${[-2, 2, -1, 3, -3, 1][index % 6]}deg`,
+}));
+
+const videos = Object.entries(videoAssets).sort(([a], [b]) => a.localeCompare(b)).map(([path, src], index) => ({
+  kind: 'video',
+  file: path.split('/').pop(),
+  src,
+  caption: `A moving memory ${index + 1}`,
+}));
 
 export const birthday = {
   friendName: 'Kaushi',
@@ -44,7 +45,9 @@ On your special day, I pray that Lord Krishna blesses you with endless happiness
 Once again, happiest happiest birthday and இனிய பிறந்தநாள் வாழ்த்துக்கள், Kaushi ❤️🥳✨
 
 Stay exactly the way you are — kind, strong, pure, and wonderfully you. I love you so much, my Battery Kaushika. Here is to many more birthdays, memories, adventures, and years of growing up together 🫂🤍`,
-  photos,
+  photos: [...photos, ...videos],
+  photoCount: photos.length,
+  videoCount: videos.length,
   musicSrc: new URL('./song/WhatsApp Audio 2026-11-29 at 9.26.39 PM.aac', import.meta.url).href,
   surprise: 'May Krishna guide every step of your next adventure, Kaushi. Keep shining with that beautiful heart — the world is happier because you are in it.',
 };
