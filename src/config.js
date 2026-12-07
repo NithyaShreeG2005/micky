@@ -48,6 +48,6 @@ Stay exactly the way you are — kind, strong, pure, and wonderfully you. I love
   photos: [...photos, ...videos],
   photoCount: photos.length,
   videoCount: videos.length,
-  musicSrc: new URL('./song/WhatsApp Audio 2026-12-07 at 23.45.19.mpeg', import.meta.url).href,
+  musicSrc: new URL('./song/birthday-song.mp3', import.meta.url).href,
   surprise: 'May Krishna guide every step of your next adventure, Kaushi. Keep shining with that beautiful heart — the world is happier because you are in it.',
 };
