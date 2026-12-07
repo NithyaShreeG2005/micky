@@ -27,7 +27,7 @@ const videos = Object.entries(videoAssets).sort(([a], [b]) => a.localeCompare(b)
 export const birthday = {
   friendName: 'Kaushi',
   nickname: 'My Battery Kaushika',
-  yourName: 'Roshini',
+  yourName: 'Nithya Shree',
   intro: 'A birthday blessing for my Battery Kaushika',
   krishnaSrc: krishnaAssets['./image/krishna/WhatsApp Image 2026-12-07 at 22.08.33.jpeg'],
   birthdayMessage: 'May Lord Krishna fill your life with peace, love, laughter, success, and all the happiness your pure heart deserves.',
